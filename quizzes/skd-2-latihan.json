@@ -1,0 +1,23 @@
+{
+  "kategori": "mix",
+  "label_kategori": "Latihan",
+  "poin_per_jawaban": 5,
+  "skor_min": 1,
+  "skor_max": 5,
+  "deskripsi": "Latihan 15 soal dari paket SKD 2: 5 TWK, 5 TIU, 5 TKP. Soal diacak setiap kali mulai; TKP memakai bobot 1–5.",
+  "warna": "#0f766e",
+  "warna_soft": "#ecfdf5",
+  "icon": "🎯",
+  "acak_setiap_buka": true,
+  "id": "skd-2-latihan",
+  "nama": "SKD 2 — Latihan 5 per jenis",
+  "jumlah_soal": 15,
+  "waktu_menit": 15,
+  "maks_poin": 75,
+  "komposisi": {
+    "twk": 5,
+    "tiu": 5,
+    "tkp": 5
+  },
+  "bank": "skd-2"
+}
