@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Latihan CPNS Versi 2 — Tryout SKD</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" id="brandHome" aria-label="Latihan CPNS beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Latihan CPNS</strong>
+          <small>Versi 2 · Tryout SKD</small>
+        </span>
+      </a>
+      <div class="header-right">
+              <button type="button" class="btn btn-sm btn-ghost" id="btnStats">Statistik</button>
+              <span class="header-pill">Bank soal CPNS</span>
+              <span class="header-dot" aria-hidden="true"></span>
+              <span class="header-muted">TWK · TIU · TKP</span>
+            </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== BERANDA ==================== -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="pulse-dot"></span> Tryout SKD · latihan 5 soal / SKD 2 110 soal</span>
+                    <h1>Latihan CPNS<br><span class="grad-text">versi 2</span></h1>
+                    <p class="hero-desc">
+                      Pilih nama quiz, kerjakan 5 soal acak per jenis dari paket SKD 1 atau SKD 2, lalu lihat pembahasan
+                                  dan apakah jawaban Anda benar. SKD 1/SKD 2 juga tersedia sebagai ujian penuh 110 soal;
+                                  paket gabungan berisi 220 soal. Skor akhir langsung muncul di halaman hasil.
+                    </p>
+                    <div class="hero-actions">
+                      <a class="btn btn-primary" href="#pilih-quiz">Pilih quiz</a>
+                      <a class="btn btn-ghost" href="#cara-pakai">Cara pakai</a>
+                    </div>
+                    <div class="hero-stats">
+                      <div><strong>220</strong><span>soal bank</span></div>
+                      <div><strong>2</strong><span>paket SKD</span></div>
+                      <div><strong>9</strong><span>quiz</span></div>
+                    </div>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-glow"></div>
+          <div class="preview-card">
+            <div class="preview-top">
+              <span class="preview-tag">TWK 1</span>
+              <span class="preview-timer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2" />
+                </svg>
+                10:00
+              </span>
+            </div>
+            <div class="preview-body">
+              <span class="preview-label">Soal 1 dari 5</span>
+              <p class="preview-question">Saat kantor menentukan produk untuk kegiatan bersama, sikap paling mencerminkan cinta tanah air adalah ...</p>
+              <div class="preview-options">
+                <div class="preview-option"><span class="preview-letter">A</span> Memilih produk sesuai kualitas dan kebutuhan.</div>
+                <div class="preview-option is-picked"><span class="preview-letter">B</span> Mengusulkan produk lokal yang layak.</div>
+                <div class="preview-option"><span class="preview-letter">C</span> Menunggu kebijakan kantor.</div>
+              </div>
+            </div>
+            <div class="preview-footer">
+              <span>5 soal acak</span>
+              <span class="preview-points">5 poin/soal</span>
+            </div>
+          </div>
+          <div class="preview-float float-one">5 soal</div>
+          <div class="preview-float float-two">+5</div>
+        </div>
+      </div>
+
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div class="resume-text">
+          <span class="resume-icon">↻</span>
+          <div>
+            <strong>Ada sesi latihan yang belum selesai</strong>
+            <small id="resumeDetail">Kontinuitas jawaban tersimpan di browser ini.</small>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <button class="btn btn-primary btn-sm" id="btnResume">Lanjutkan</button>
+          <button class="btn btn-ghost btn-sm" id="btnDiscardResume">Buang</button>
+        </div>
+      </div>
+
+      <section id="pilih-quiz" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Pilihan quiz</span>
+            <h2>Masukkan nama quiz</h2>
+            <p>Latihan 5 soal mengambil 5 soal acak dari kategorinya; SKD 2 memakai 110 soal penuh (30 TWK, 35 TIU, 45 TKP). Nomor soal disesuaikan menjadi 1–5 untuk latihan dan 1–110 untuk SKD 2.</p>
+          </div>
+          <span class="section-note">Soal baru tiap sesi</span>
+        </div>
+        <div id="quizGrid" class="quiz-grid">
+          <div class="quiz-skeleton">Memuat quiz…</div>
+        </div>
+      </section>
+
+      <section id="cara-pakai" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Panduan singkat</span>
+            <h2>Cara pakai</h2>
+            <p>Tiga langkah, hasil dan pembahasan tersedia tanpa akun.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pilih quiz</h3>
+            <p>TWK 1, TIU 1, TKP 1, TKP 2, atau SKD 2. Latihan 5 soal diambil secara acak; SKD 2 memakai 110 soal dalam 100 menit.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Jawab & kelola</h3>
+            <p>Klik pilihan A–E. Gunakan daftar soal untuk berpindah, timer berjalan otomatis, dan jawaban tersimpan otomatis.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Lihat hasil & pembahasan</h3>
+            <p>Skor akhir, skor per soal, serta pembahasan tiap soal. TKP menampilkan bobot tiap opsi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pembahasan-bank" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Latihan pemahaman</span>
+            <h2>Pembahasan Bank Soal</h2>
+            <p>Baca pembahasan setiap soal tanpa perlu mengerjakan quiz, lalu kembali dan latih.</p>
+          </div>
+          <a class="btn btn-primary" href="pembahasan.html">Buka Pembahasan <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="review-link-grid">
+          <a class="review-link-card" href="pembahasan.html">
+            <span class="review-link-icon" aria-hidden="true">📖</span>
+            <div>
+              <strong>Pembahasan 109 soal</strong>
+              <small>TWK 29 · TIU 35 · TKP 45 · pilih soal lalu baca pembahasannya</small>
+            </div>
+            <span class="review-link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Transparansi</span>
+            <h2>Sistem penilaian</h2>
+            <p>Poin per jawaban disesuaikan dengan jenis tes, sehingga TKP tidak sama dengan TIU/TWK.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr><th>Matriks</th><th>Jumlah soal</th><th>Poin / bobot per soal</th><th>Maksimum</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><td>TWK</td><td>29 soal bank</td><td>5 poin</td><td>25 poin</td></tr>
+                            <tr><td>TIU</td><td>35 soal bank</td><td>5 poin</td><td>25 poin</td></tr>
+                            <tr class="row-highlight"><td>TKP</td><td>45 soal bank</td><td>Bobot 1–5</td><td>25 poin</td></tr>
+                            <tr class="row-highlight"><td>SKD 2</td><td>110 soal (30+35+45)</td><td>5 poin / bobot TKP</td><td>550 poin</td></tr>
+                          </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+                  Bank latihan 5 soal memakai 109 soal (TWK 29 · TIU 35 · TKP 45) dari <code>TWK2.json</code>,
+                  <code>TIU2.json</code>, dan <code>TKP2.json</code>. Ujian SKD 2 memakai 110 soal:
+                  30 TWK (29 soal baru + 1 cadangan ID 8 dari <code>TWK.json</code>), 35 TIU2, dan 45 TKP2,
+                  dengan waktu 100 menit dan maksimum 550 poin. Jika aplikasi dibuka langsung tanpa server,
+                  snapshot cadangan dengan data yang sama dipakai.
+                </p>
+      </section>
+    </section>
+
+    <!-- ==================== KERJAKAN QUIZ ==================== -->
+    <section id="view-quiz" class="view hidden" aria-live="polite">
+      <div class="quiz-topbar">
+        <button class="icon-btn" id="btnBack" aria-label="Kembali ke daftar quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <div class="quiz-top-title">
+          <span id="quizKategori" class="quiz-kategori">TWK</span>
+          <h2 id="quizNama">TWK 1</h2>
+        </div>
+        <div class="quiz-top-right">
+          <button class="icon-btn" id="btnRestart" aria-label="Mulai ulang quiz" title="Mulai ulang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1015-6.7L21 8" /><path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <div class="timer" id="timer" role="timer" aria-label="Sisa waktu">10:00</div>
+        </div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress"><div id="progressBar" class="quiz-progress-bar"></div></div>
+        <div class="quiz-progress-text">
+          <span id="progressLabel">Soal 1 dari 5</span>
+          <span id="progressAnswered">0 jawaban terisi</span>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="question-card" id="questionCard">
+          <div class="question-meta">
+            <span id="questionNo" class="question-no">Soal 1 dari 5</span>
+            <span id="questionSourceNo" class="source-no">No. asli: —</span>
+          </div>
+          <div id="questionText" class="question-text"></div>
+          <div id="questionImages" class="question-images"></div>
+          <div id="optionsList" class="options" role="group" aria-label="Pilihan jawaban"></div>
+                    <div class="question-footer">
+            <button class="btn btn-ghost" id="btnPrev">← Sebelumnya</button>
+            <button class="btn btn-primary" id="btnNext">Lanjut →</button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-head">
+              <h3>Daftar Soal</h3>
+              <span id="sidebarCount" class="sidebar-count">0/5</span>
+            </div>
+            <div id="questionNav" class="question-nav"></div>
+            <div id="sidebarSummary" class="sidebar-summary"></div>
+            
+            <!-- Akhir Ujian: dipindah ke bawah daftar soal/bagian bawah kuis. -->
+            <div class="end-exam-row" id="endExamRow">
+              <button type="button" class="btn btn-danger end-exam-btn" id="btnEndExam">Akhir Ujian</button>
+          </div>
+          </div>
+          <div class="sidebar-card tip-card">
+            <h3>Tips mengerjakan</h3>
+            <p>Baca pertanyaan sampai habis, lalu pilih jawaban paling tepat. Soal TKP menilai kecocokan sikap dan tindakan, bukan hanya “benar salah”.</p>
+            <p class="tip-small">Keyboard: 1–5 / A–E untuk menjawab. Navigasi pakai tombol Lanjut →; tombol ← Sebelumnya untuk kembali.</p>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+
+    <!-- ==================== HASIL ==================== -->
+    <section id="view-result" class="view hidden">
+      <div class="result-hero">
+        <div class="score-ring" id="scoreRing" style="--p: 0">
+          <div class="score-ring-inner">
+            <strong id="scoreValue">0</strong>
+            <span>poin</span>
+          </div>
+        </div>
+        <div class="result-summary">
+          <span id="resultKategori" class="quiz-kategori">TWK</span>
+          <h2 id="resultNama">TWK 1</h2>
+          <p id="resultMessage">Kerjakan quiz untuk melihat skor Anda.</p>
+          <div class="result-stats">
+            <div><strong id="statCorrect">0</strong><span>Benar</span></div>
+            <div><strong id="statWrong">0</strong><span>Salah / kosong</span></div>
+            <div><strong id="statMax">0</strong><span>Maksimum</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+              <button class="btn btn-primary" id="btnRetry">Kerjakan Lagi</button>
+                      <button class="btn btn-ghost" id="btnStatsResult">Statistik Progres</button>
+              <a class="btn btn-ghost" href="pembahasan.html">Pembahasan Bank Soal</a>
+              <button class="btn btn-ghost" id="btnHome">Pilih Quiz Lain</button>
+            </div>
+
+            <div class="review-head">
+              <div>
+                <h3>Review Jawaban &amp; Pembahasan</h3>
+                <p>Setiap soal menampilkan jawaban Anda, jawaban benar, dan pembahasan.</p>
+              </div>
+              <span id="reviewMeta" class="review-meta"></span>
+            </div>
+
+            <div class="review-filter" id="reviewFilter" aria-label="Filter review">
+              <button type="button" class="is-active" data-review-filter="all">Semua</button>
+              <button type="button" data-review-filter="wrong">Salah / kosong</button>
+              <button type="button" data-review-filter="correct">Benar</button>
+              <button type="button" data-review-filter="unanswered">Belum dijawab</button>
+            </div>
+
+            <div id="reviewList" class="review-list"></div>
+                </section>
+
+                <!-- ==================== STATISTIK (single page) ==================== -->
+                <section id="view-stats" class="view hidden">
+                  <div class="section-head">
+                    <div>
+                      <span class="eyebrow">Progress belajar</span>
+                      <h2>Statistik dan riwayat pengerjaan</h2>
+                      <p>Graph ini memuat setiap kali ujian/latihan selesai, termasuk skor, jumlah soal benar/salah, durasi, tanggal, dan jam. Data tersimpan di browser ini.</p>
+                    </div>
+                    <span class="section-note" id="savedNote">Menyimpan…</span>
+                  </div>
+
+                  <div class="stats-grid" id="statCards">
+                    <article class="stat-card"><span>Total pengerjaan</span><strong id="statAttempts">0</strong><small>kali</small></article>
+                    <article class="stat-card"><span>Rata-rata nilai</span><strong id="statAverage">0%</strong><small>dari skor/maksimum</small></article>
+                    <article class="stat-card"><span>Pengerjaan terakhir</span><strong id="statLast">Belum ada</strong><small id="statLastMeta">Kerjakan satu latihan terlebih dahulu</small></article>
+                    <article class="stat-card"><span>Soal terisi</span><strong id="statQuestions">0</strong><small>total soal pada riwayat</small></article>
+                  </div>
+
+                  <div class="panel chart-panel">
+                    <div class="panel-head"><h3>Perkembangan skor per pengerjaan</h3><span class="muted">Sumbu horizontal: urutan pengerjaan · sumbu vertikal: persentase skor</span></div>
+                    <div class="chart-wrap">
+                      <canvas id="progressChart" height="360" aria-label="Grafik perkembangan skor"></canvas>
+                      <div id="chartEmpty" class="empty-state hidden">Belum ada data pengerjaan. Selesaikan satu latihan atau ujian, lalu grafik akan muncul di sini.</div>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head"><h3>Riwayat pengerjaan</h3><button type="button" class="btn btn-ghost btn-sm" id="btnResetHistory">Hapus statistik</button></div>
+                    <div id="historyTable" class="table-wrap"></div>
+                  </div>
+                </section>
+              </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>Latihan CPNS Versi 2</span>
+      <span class="footer-dot"></span>
+      <span>Data: CPNS/contoh soal (SKD 1 + SKD 2)</span>
+      <span class="footer-spacer"></span>
+      <span>Dibuat untuk latihan mandiri</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+<style>
+  .app-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .app-modal.hidden { display: none !important; }
+  .app-modal-card {
+    width: min(440px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 24px;
+    animation: appModalIn 0.18s ease both;
+  }
+  .app-modal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .app-modal-title { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.35; }
+  .app-modal-message { margin: 0 0 20px; color: var(--muted); line-height: 1.6; white-space: pre-line; }
+  .app-modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .app-modal-actions .btn { min-width: 112px; }
+  .app-modal-confirm.is-danger {
+    background: linear-gradient(135deg, var(--danger), #b91c1c);
+    box-shadow: 0 12px 24px -14px rgba(220, 38, 38, 0.9);
+  }
+  @keyframes appModalIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 480px) {
+    .app-modal { padding: 12px; }
+    .app-modal-card { padding: 20px; border-radius: 18px; }
+    .app-modal-actions { flex-direction: column-reverse; }
+    .app-modal-actions .btn { width: 100%; min-width: 0; }
+  }
+</style>
+
+<div class="app-modal hidden" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle" aria-describedby="appModalMessage">
+  <div class="app-modal-card">
+    <div class="app-modal-icon" aria-hidden="true">i</div>
+    <h2 class="app-modal-title" id="appModalTitle">Konfirmasi</h2>
+    <p class="app-modal-message" id="appModalMessage"></p>
+    <div class="app-modal-actions">
+      <button type="button" class="btn btn-ghost" id="appModalCancel">Batal</button>
+      <button type="button" class="btn btn-primary app-modal-confirm" id="appModalConfirm">Ya</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay = document.getElementById("appModal");
+  var titleEl = document.getElementById("appModalTitle");
+  var messageEl = document.getElementById("appModalMessage");
+  var confirmBtn = document.getElementById("appModalConfirm");
+  var cancelBtn = document.getElementById("appModalCancel");
+  var iconEl = overlay.querySelector(".app-modal-icon");
+  var isOpen = false;
+  var resolveConfirm = null;
+  var previousOverflow = "";
+  var previouslyFocused = null;
+
+  function closeConfirm(value) {
+    if (!isOpen) return;
+    isOpen = false;
+    document.removeEventListener("keydown", onKeydown, true);
+    overlay.classList.add("hidden");
+    document.body.style.overflow = previousOverflow;
+    if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+      try { previouslyFocused.focus(); } catch (err) {}
+    }
+    var resolve = resolveConfirm;
+    resolveConfirm = null;
+    if (resolve) resolve(value);
+  }
+
+  function onKeydown(e) {
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeConfirm(false);
+      return;
+    }
+    if (e.key === "Tab") {
+      e.preventDefault();
+      e.stopPropagation();
+      var focusables = [cancelBtn, confirmBtn].filter(function (el) { return el && !el.disabled; });
+      var idx = focusables.indexOf(document.activeElement);
+      var next;
+      if (e.shiftKey) next = idx <= 0 ? focusables[focusables.length - 1] : focusables[idx - 1];
+      else next = idx === focusables.length - 1 ? focusables[0] : focusables[idx + 1];
+      next.focus();
+      return;
+    }
+    if (e.key === "Enter") {
+      if (document.activeElement === confirmBtn || document.activeElement === cancelBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeConfirm(document.activeElement === confirmBtn);
+      }
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  }
+
+  window.AppConfirm = function (options) {
+    if (typeof options === "string") options = { message: options };
+    options = options || {};
+    if (isOpen) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      resolveConfirm = resolve;
+      previousOverflow = document.body.style.overflow;
+      previouslyFocused = document.activeElement;
+
+      titleEl.textContent = options.title || "Konfirmasi";
+      messageEl.textContent = options.message || "";
+      cancelBtn.textContent = options.cancelText || "Batal";
+      confirmBtn.textContent = options.confirmText || "Ya";
+      confirmBtn.classList.toggle("is-danger", !!options.danger);
+      iconEl.textContent = options.danger ? "!" : "i";
+      overlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      isOpen = true;
+      document.addEventListener("keydown", onKeydown, true);
+
+      cancelBtn.focus();
+      confirmBtn.onclick = function () { closeConfirm(true); };
+      cancelBtn.onclick = function () { closeConfirm(false); };
+      overlay.onclick = function (e) {
+        if (e.target === overlay) closeConfirm(false);
+      };
+    });
+  };
+})();
+</script>
+
+  <script src="js/quiz-configs.fallback.js"></script>
+  <script src="js/soal.fallback.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/statistik.js"></script>
+  </body>
+</html>

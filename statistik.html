@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Statistik Progres — Latihan CPNS Versi 2</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Beranda Latihan CPNS">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Latihan CPNS</strong>
+          <small>Versi 2 · Statistik Progres</small>
+        </span>
+      </a>
+      <div class="header-right">
+        <a class="btn btn-sm btn-primary" href="index.html">← Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-home" class="view">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Progress belajar</span>
+          <h2>Statistik dan riwayat pengerjaan</h2>
+          <p>Graph ini memuat setiap kali ujian/latihan selesai, termasuk skor, jumlah soal benar/salah, durasi, tanggal, dan jam. Data tersimpan di browser ini.</p>
+        </div>
+        <span class="section-note" id="savedNote">Menyimpan…</span>
+      </div>
+
+      <div class="stats-grid" id="statCards">
+        <article class="stat-card">
+          <span>Total pengerjaan</span>
+          <strong id="statAttempts">0</strong>
+          <small>kali</small>
+        </article>
+        <article class="stat-card">
+          <span>Rata-rata nilai</span>
+          <strong id="statAverage">0%</strong>
+          <small>dari skor/maksimum</small>
+        </article>
+        <article class="stat-card">
+          <span>Pengerjaan terakhir</span>
+          <strong id="statLast">Belum ada</strong>
+          <small id="statLastMeta">Kerjakan satu latihan terlebih dahulu</small>
+        </article>
+        <article class="stat-card">
+          <span>Soal terisi</span>
+          <strong id="statQuestions">0</strong>
+          <small>total soal pada riwayat</small>
+        </article>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <h3>Perkembangan skor per pengerjaan</h3>
+          <span class="muted">Sumbu horizontal: urutan pengerjaan · sumbu vertikal: persentase skor</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="progressChart" height="360" aria-label="Grafik perkembangan skor"></canvas>
+          <div id="chartEmpty" class="empty-state hidden">
+            Belum ada data pengerjaan. Selesaikan satu latihan atau ujian, lalu grafik akan muncul di sini.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Riwayat pengerjaan</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetHistory">Hapus statistik</button>
+        </div>
+        <div id="historyTable" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>Latihan CPNS Versi 2</span>
+      <span class="footer-dot"></span>
+      <span>Data tersimpan di browser ini</span>
+      <span class="footer-spacer"></span>
+      <span>Dibuat untuk latihan mandiri</span>
+    </div>
+  </footer>
+
+  <script src="js/statistik.js"></script>
+</body>
+</html>
