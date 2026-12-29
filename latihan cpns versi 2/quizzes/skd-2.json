@@ -1,0 +1,23 @@
+{
+  "id": "skd-2",
+  "nama": "SKD 2",
+  "kategori": "mix",
+  "label_kategori": "SKD",
+  "jumlah_soal": 110,
+  "waktu_menit": 100,
+  "poin_per_jawaban": 5,
+  "maks_poin": 550,
+  "skor_min": 1,
+  "skor_max": 5,
+  "komposisi": {
+    "twk": 30,
+    "tiu": 35,
+    "tkp": 45
+  },
+  "bank": "skd-2",
+  "acak_setiap_buka": false,
+  "deskripsi": "Ujian SKD 2: 110 soal (30 TWK, 35 TIU, 45 TKP) dalam 100 menit. TWK/TIU 5 poin per jawaban benar; TKP memakai bobot 1–5 per opsi. Maksimum 550 poin.",
+  "warna": "#0f766e",
+  "warna_soft": "#ecfdf5",
+  "icon": "🎯"
+}

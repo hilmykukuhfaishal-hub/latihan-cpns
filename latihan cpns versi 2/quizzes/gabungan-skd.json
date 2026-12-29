@@ -1,0 +1,23 @@
+{
+  "kategori": "mix",
+  "label_kategori": "Latihan",
+  "poin_per_jawaban": 5,
+  "skor_min": 1,
+  "skor_max": 5,
+  "deskripsi": "Paket gabungan dua SKD: 220 soal (60 TWK, 70 TIU, 90 TKP) dalam 200 menit. Setiap sub-paket menyumbang 110 soal; TKP memakai bobot 1–5.",
+  "warna": "#0f766e",
+  "warna_soft": "#ecfdf5",
+  "icon": "🎯",
+  "acak_setiap_buka": false,
+  "id": "gabungan-skd",
+  "nama": "Gabungan SKD 1 + SKD 2 — 220 soal",
+  "jumlah_soal": 220,
+  "waktu_menit": 200,
+  "maks_poin": 1100,
+  "komposisi": {
+    "twk": 60,
+    "tiu": 70,
+    "tkp": 90
+  },
+  "bank": "gabungan"
+}
