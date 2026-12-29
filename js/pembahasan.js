@@ -132,13 +132,40 @@
     return urls.filter(function (u, i) { return urls.indexOf(u) === i; });
   }
 
-  function renderImages(container, urls) {
+  function hasImageOptions(q) {
+    var letters = ["a", "b", "c", "d", "e"];
+    return (q.pilihan || []).some(function (opt) {
+      return letters.some(function (letter) {
+        return String(opt).trim().toLowerCase() === "gambar " + letter;
+      });
+    });
+  }
+
+  function optionImages(q) {
+    if (!hasImageOptions(q)) return [];
+    return parseImages(q.gambar_pilihan || q.gambar);
+  }
+
+  function stemImages(q) {
+    var stem = parseImages(q.gambar_soal);
+    if (stem.length) return stem;
+    if (hasImageOptions(q)) return [];
+    return parseImages(q.gambar);
+  }
+
+  function optionImageMarkup(q, index) {
+    var imgs = optionImages(q);
+    if (!imgs[index]) return "";
+    return '<img class="option-image" src="' + esc(imgs[index]) + '" alt="" loading="eager" onerror="this.remove()">';
+  }
+
+  function renderImages(container, urls, eager) {
     container.innerHTML = "";
     parseImages(urls).forEach(function (src) {
       var img = document.createElement("img");
       img.src = src;
       img.alt = "";
-      img.loading = "lazy";
+      img.loading = eager ? "eager" : "lazy";
       img.onerror = function () {
         if (img.parentNode) img.parentNode.removeChild(img);
       };
@@ -166,7 +193,8 @@
       jawaban_benar: correct > 0 ? correct : 1,
       skor_opsi: weights,
       pembahasan: String(q.pembahasan || ""),
-      gambar_soal: parseImages(q.gambar_soal || q.gambar),
+      gambar_soal: stemImages(q),
+      gambar_pilihan: optionImages(q),
       gambar_pembahasan: parseImages(q.gambar_pembahasan)
     };
   }
@@ -271,6 +299,7 @@
 
   function renderSoal(q) {
     var correctIndex = q.jawaban_benar - 1;
+    var optImgs = optionImages(q);
     soalTipe.textContent = q.tipe;
     soalText.textContent = q.pertanyaan;
 
@@ -289,7 +318,7 @@
       }
       return '<div class="' + cls + '">' +
         '<span class="pilihan-letter">' + letterFor(i) + "</span>" +
-        '<span class="pilihan-text">' + esc(text) + "</span>" +
+        '<span class="pilihan-text">' + esc(text) + optionImageMarkup(q, i) + "</span>" +
         tag +
         "</div>";
     }).join("");
@@ -333,7 +362,7 @@
     skorBadge.className = scoreClass;
     skorBadge.textContent = score;
 
-    renderImages(soalImages, q.gambar_soal);
+    renderImages(soalImages, q.gambar_soal, true);
   }
 
   function renderPembahasan(q) {

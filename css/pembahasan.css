@@ -332,7 +332,23 @@ img { max-width: 100%; }
 
 .pilihan-text {
   flex: 1;
+  min-width: 0;
   line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pilihan-text .option-image {
+  display: block;
+  margin-inline: auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 400px);
+  max-height: 400px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
 }
 
 .pilihan.is-correct {
@@ -432,6 +448,8 @@ img { max-width: 100%; }
 
 .pb-images img {
   width: 100%;
+  max-width: min(100%, 800px);
+  max-height: 800px;
   border: 1px solid var(--border);
   border-radius: 14px;
 }

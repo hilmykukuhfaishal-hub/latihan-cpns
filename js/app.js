@@ -93,6 +93,33 @@
     return urls.filter(function (u, i) { return urls.indexOf(u) === i; });
   }
 
+  function hasImageOptions(q) {
+    var letters = ["a", "b", "c", "d", "e"];
+    return (q.pilihan || []).some(function (opt) {
+      return letters.some(function (letter) {
+        return String(opt).trim().toLowerCase() === "gambar " + letter;
+      });
+    });
+  }
+
+  function optionImages(q) {
+    if (!hasImageOptions(q)) return [];
+    return parseImages(q.gambar_pilihan || q.gambar);
+  }
+
+  function stemImages(q) {
+    var stem = parseImages(q.gambar_soal);
+    if (stem.length) return stem;
+    if (hasImageOptions(q)) return [];
+    return parseImages(q.gambar);
+  }
+
+  function optionImageMarkup(q, index) {
+    var imgs = optionImages(q);
+    if (!imgs[index]) return "";
+    return '<img class="option-image" src="' + escapeHtml(imgs[index]) + '" alt="" loading="eager" onerror="this.remove()">';
+  }
+
   function formatTime(totalSeconds) {
     var s = Math.max(0, Math.floor(totalSeconds));
     var m = Math.floor(s / 60);
@@ -504,7 +531,8 @@
               jawaban_benar: q.jawaban_benar,
               skor_opsi: q.skor_opsi || null,
               pembahasan: q.pembahasan || "",
-              gambar_soal: q.gambar_soal || q.gambar || [],
+              gambar_soal: stemImages(q),
+              gambar_pilihan: optionImages(q),
               gambar_pembahasan: q.gambar_pembahasan || []
             };
           });
@@ -521,7 +549,8 @@
             jawaban_benar: q.jawaban_benar,
             skor_opsi: q.skor_opsi || null,
             pembahasan: q.pembahasan || "",
-            gambar_soal: q.gambar_soal || q.gambar || [],
+            gambar_soal: stemImages(q),
+            gambar_pilihan: optionImages(q),
             gambar_pembahasan: q.gambar_pembahasan || []
           };
         });
@@ -546,7 +575,7 @@
               id: q.id, sourceId: q.id, nomor: i + 1, kategori: q.kategori || config.kategori,
               pertanyaan: q.pertanyaan, pilihan: q.pilihan, jawaban_benar: q.jawaban_benar,
               skor_opsi: q.skor_opsi || null,
-              pembahasan: q.pembahasan || "", gambar_soal: q.gambar_soal || q.gambar || [],
+              pembahasan: q.pembahasan || "", gambar_soal: stemImages(q), gambar_pilihan: optionImages(q),
               gambar_pembahasan: q.gambar_pembahasan || []
             };
           });
@@ -611,11 +640,11 @@
 
     $("#questionText").innerHTML = nl2br(q.pertanyaan);
 
-    var imgs = parseImages(q.gambar_soal);
+    var imgs = stemImages(q);
     var imgBox = $("#questionImages");
     if (imgs.length) {
       imgBox.innerHTML = imgs.map(function (u) {
-        return '<img src="' + escapeHtml(u) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+        return '<img src="' + escapeHtml(u) + '" alt="" loading="eager" onerror="this.style.display=\'none\'">';
       }).join("");
       imgBox.classList.remove("hidden");
     } else {
@@ -629,7 +658,7 @@
       return '' +
         '<button type="button" class="option' + (isSelected ? ' selected' : '') + '" data-option="' + i + '" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
           '<span class="option-letter">' + letterFor(i) + '</span>' +
-          '<span class="option-text">' + nl2br(opt) + '</span>' +
+          '<span class="option-text">' + nl2br(opt) + optionImageMarkup(q, i) + '</span>' +
         '</button>';
     }).join("");
 
@@ -847,6 +876,7 @@
     var chosenHtml = chosen === null
       ? '<div class="review-answer is-muted"><span class="option-letter">–</span><span><strong>Jawaban Anda:</strong> Belum dijawab</span></div>'
       : '<div class="review-answer is-yours"><span class="option-letter">' + letterFor(chosen) + '</span><span><strong>Jawaban Anda:</strong> ' + nl2br(q.pilihan[chosen]) +
+        optionImageMarkup(q, chosen) +
         (q.kategori === "tkp" && Array.isArray(q.skor_opsi) ? ' <span class="muted">(skor ' + q.skor_opsi[chosen] + '/5)</span>' : '') + '</span></div>';
 
     return '' +
@@ -864,7 +894,7 @@
         '</div>' +
         '<div class="review-answers">' +
           chosenHtml +
-          '<div class="review-answer is-correct-answer"><span class="option-letter">' + letterFor(correct) + '</span><span><strong>' + (q.kategori === "tkp" ? "Opsi terbaik:" : "Jawaban benar:") + '</strong> ' + nl2br(q.pilihan[correct]) + '</span></div>' +
+          '<div class="review-answer is-correct-answer"><span class="option-letter">' + letterFor(correct) + '</span><span><strong>' + (q.kategori === "tkp" ? "Opsi terbaik:" : "Jawaban benar:") + '</strong> ' + nl2br(q.pilihan[correct]) + optionImageMarkup(q, correct) + '</span></div>' +
         '</div>' +
         (q.kategori === "tkp" && Array.isArray(q.skor_opsi)
           ? '<div class="review-weights"><strong>Bobot opsi:</strong>' +
@@ -879,7 +909,7 @@
         '</div>' +
         (chosenImgs.length
           ? '<div class="review-images">' + chosenImgs.map(function (u) {
-              return '<img src="' + escapeHtml(u) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+              return '<img src="' + escapeHtml(u) + '" alt="" loading="eager" onerror="this.style.display=\'none\'">';
             }).join("") + '</div>'
           : '') +
       '</article>';
