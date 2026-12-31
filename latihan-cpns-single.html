@@ -785,8 +785,8 @@ code {
 }
 .question-images img {
   width: 100%;
-  max-width: min(100%, 800px);
-  max-height: 800px;
+  max-width: min(100%, 1000px);
+  max-height: 1000px;
   object-fit: contain;
   background: #f8fafc;
   border: 1px solid var(--border);
@@ -846,8 +846,8 @@ code {
   margin-inline: auto;
   width: auto;
   height: auto;
-  max-width: min(100%, 400px);
-  max-height: 400px;
+  max-width: min(100%, 600px);
+  max-height: 600px;
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1142,6 +1142,22 @@ code {
 .review-answer.is-correct-answer .option-letter { background: #6ee7b7; color: #064e3b; }
 .review-answer.is-muted { color: var(--muted-2); }
 
+.review-option-list { display: grid; gap: 8px; margin-top: 12px; }
+.review-option-list-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.review-option { border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; background: #ffffff; }
+.review-option.is-your { background: #fff7ed; border-color: #fed7aa; }
+.review-option.is-best { background: var(--success-soft); border-color: var(--success-line); }
+.review-option-head { display: flex; align-items: flex-start; gap: 8px; }
+.review-option-head .option-letter { flex: none; width: 24px; height: 24px; border-radius: 7px; font-size: 11.5px; background: #eef2f7; }
+.review-option.is-your .review-option-head .option-letter { background: #fdba74; color: #7c2d12; }
+.review-option.is-best .review-option-head .option-letter { background: #6ee7b7; color: #064e3b; }
+.review-option-text { flex: 1; font-size: 13px; line-height: 1.55; }
+.review-score { flex: none; font-size: 11px; font-weight: 800; color: #065f46; background: var(--success-soft); border: 1px solid var(--success-line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.review-option.is-your .review-score { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.review-option-reason { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.review-full-pembahasan { margin-top: 10px; }
+.review-full-pembahasan summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--primary); }
+.review-full-pembahasan p { margin: 8px 0 0; }
 .review-weights { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
 .review-weight { display: inline-flex; min-width: 30px; justify-content: center; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; background: #f8fafc; }
 .review-weight.is-your { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
@@ -1162,16 +1178,16 @@ code {
   text-transform: uppercase;
   color: var(--muted);
 }
-.review-pembahasan p {
-  margin: 0;
+.review-pembahasan > p {
+  margin: 0 0 10px;
   font-size: 13.5px;
-  line-height: 1.72;
+  line-height: 1.8;
   color: var(--ink-2);
   white-space: normal;
   overflow-wrap: anywhere;
 }
 .review-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
-.review-images img { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.review-images img { width: auto; max-width: min(100%, 800px); max-height: 800px; object-fit: contain; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
 
 /* ============ TOAST / FOOTER ============ */
 .toast {
@@ -1687,8 +1703,8 @@ img { max-width: 100%; }
   margin-inline: auto;
   width: auto;
   height: auto;
-  max-width: min(100%, 400px);
-  max-height: 400px;
+  max-width: min(100%, 600px);
+  max-height: 600px;
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -3396,12 +3412,17 @@ window.SOAL_SNAPSHOT = {"twk":[{"id":1,"kategori":"twk","pertanyaan":"Dalam suat
         var fixedOrder = !config.acak_setiap_buka && !!config.komposisi && Number(config.jumlah_soal) >= 110;
         if (config.komposisi) {
           var picked = [];
-          Object.keys(config.komposisi).forEach(function (cat) {
+          var cats = ["twk", "tiu", "tkp"].filter(function (c) {
+            return Object.prototype.hasOwnProperty.call(config.komposisi, c);
+          }).concat(Object.keys(config.komposisi).filter(function (c) {
+            return ["twk", "tiu", "tkp"].indexOf(c) < 0;
+          }));
+          cats.forEach(function (cat) {
             var need = Number(config.komposisi[cat]) || 0;
             var pool = (bankForConfig(config)[cat] || []).filter(isValidQuestion);
             picked = picked.concat(fixedOrder ? pool.slice(0, need) : shuffle(pool).slice(0, need));
           });
-          return (fixedOrder ? picked : shuffle(picked)).slice(0, jumlah).map(function (q, i) {
+          return picked.slice(0, jumlah).map(function (q, i) {
             return {
               id: q.id,
               sourceId: q.sourceId !== undefined ? q.sourceId : q.id,
@@ -3747,12 +3768,52 @@ window.SOAL_SNAPSHOT = {"twk":[{"id":1,"kategori":"twk","pertanyaan":"Dalam suat
     $$("#reviewList .review-card").forEach(function (card) { card.classList.remove("is-filtered-out"); });
   }
 
+  function optionReasonMap(q) {
+    var text = q.pembahasan || "";
+    var re = /(?:Pilihan|Opsi)\s+([A-E])/gi;
+    var marks = [];
+    var m;
+    while ((m = re.exec(text)) !== null) marks.push({ letter: m[1].toUpperCase(), start: m.index, end: re.lastIndex });
+    var map = {};
+    marks.forEach(function (item, idx) {
+      var start = item.end;
+      var end = idx + 1 < marks.length ? marks[idx + 1].start : text.length;
+      var reason = text.slice(start, end).replace(/^\s*[.:\-–]\s*/, "").replace(/\s+/g, " ").trim();
+      reason = reason.replace(/\s*(?:sehingga\s+)?mendapat\s+skor\s*\d+\s*\.?/gi, "").replace(/[.,]\s*$/, "").trim();
+      map[item.letter] = reason;
+    });
+    return map;
+  }
+
+  function tkpOptionReviewHTML(q, chosen, correct, reasons) {
+    if (q.kategori !== "tkp" || !Array.isArray(q.skor_opsi)) return "";
+    reasons = reasons || optionReasonMap(q);
+    var rows = q.pilihan.map(function (opt, i) {
+      var letter = letterFor(i);
+      var score = q.skor_opsi[i];
+      var cls = "review-option";
+      if (i === chosen) cls += " is-your";
+      if (i === correct) cls += " is-best";
+      var reason = reasons[letter] || "";
+      return '<div class="' + cls + '">' +
+        '<div class="review-option-head">' +
+          '<span class="option-letter">' + letter + '</span>' +
+          '<span class="review-option-text">' + nl2br(opt) + '</span>' +
+          '<span class="review-score">Nilai ' + score + '/5</span>' +
+        '</div>' +
+        (reason ? '<div class="review-option-reason">' + nl2br(reason) + '</div>' : '') +
+      '</div>';
+    }).join("");
+    return '<div class="review-option-list"><div class="review-option-list-title">Analisis tiap pilihan</div>' + rows + '</div>';
+  }
+
   function reviewCardHTML(r) {
     var q = r.q;
     var chosen = r.chosen;
     var correct = r.correct;
     var isCorrect = r.isCorrect;
     var chosenImgs = parseImages(q.gambar_pembahasan);
+    var tkpReasons = (q.kategori === "tkp" && Array.isArray(q.skor_opsi)) ? optionReasonMap(q) : null;
 
     var chosenHtml = chosen === null
       ? '<div class="review-answer is-muted"><span class="option-letter">–</span><span><strong>Jawaban Anda:</strong> Belum dijawab</span></div>'
@@ -3778,15 +3839,13 @@ window.SOAL_SNAPSHOT = {"twk":[{"id":1,"kategori":"twk","pertanyaan":"Dalam suat
           '<div class="review-answer is-correct-answer"><span class="option-letter">' + letterFor(correct) + '</span><span><strong>' + (q.kategori === "tkp" ? "Opsi terbaik:" : "Jawaban benar:") + '</strong> ' + nl2br(q.pilihan[correct]) + optionImageMarkup(q, correct) + '</span></div>' +
         '</div>' +
         (q.kategori === "tkp" && Array.isArray(q.skor_opsi)
-          ? '<div class="review-weights"><strong>Bobot opsi:</strong>' +
-            q.skor_opsi.map(function (s, i) {
-              var cls = i === chosen ? " is-your" : (i === correct ? " is-best" : "");
-              return '<span class="review-weight' + cls + '">' + letterFor(i) + ' ' + s + '</span>';
-            }).join("") + '</div>'
+          ? tkpOptionReviewHTML(q, chosen, correct, tkpReasons)
           : '') +
         '<div class="review-pembahasan">' +
           '<h4>Pembahasan</h4>' +
-          '<p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p>' +
+          (q.kategori === "tkp" && Array.isArray(q.skor_opsi) && Object.keys(tkpReasons).some(function (k) { return !!tkpReasons[k]; })
+            ? '<details class="review-full-pembahasan"><summary>Baca pembahasan lengkap</summary><p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p></details>'
+            : '<p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p>') +
         '</div>' +
         (chosenImgs.length
           ? '<div class="review-images">' + chosenImgs.map(function (u) {

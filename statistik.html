@@ -36,7 +36,7 @@
         <div>
           <span class="eyebrow">Progress belajar</span>
           <h2>Statistik dan riwayat pengerjaan</h2>
-          <p>Graph ini memuat setiap kali ujian/latihan selesai, termasuk skor, jumlah soal benar/salah, durasi, tanggal, dan jam. Data tersimpan di browser ini.</p>
+          <p>Halaman ini memuat setiap kali ujian/latihan selesai, termasuk skor, jumlah soal benar/salah, durasi, tanggal, dan jam. Selain ringkasan seluruh pengerjaan, ada <strong>Ringkasan per paket</strong> untuk melihat paket mana yang sudah dikerjakan, berapa kali, skor terakhir, rata-rata, tertinggi, dan gabungan skor/maksimum, plus baris total semua paket. Data tersimpan di browser ini.</p>
         </div>
         <span class="section-note" id="savedNote">Menyimpan…</span>
       </div>
@@ -50,7 +50,17 @@
         <article class="stat-card">
           <span>Rata-rata nilai</span>
           <strong id="statAverage">0%</strong>
-          <small>dari skor/maksimum</small>
+          <small>rata-rata per pengerjaan</small>
+        </article>
+        <article class="stat-card">
+          <span>Nilai gabungan</span>
+          <strong id="statWeighted">0%</strong>
+          <small>total skor / total maksimum</small>
+        </article>
+        <article class="stat-card">
+          <span>Paket dikerjakan</span>
+          <strong id="statPackages">0/0</strong>
+          <small id="statPackagesMeta">Belum ada paket</small>
         </article>
         <article class="stat-card">
           <span>Pengerjaan terakhir</span>
@@ -62,6 +72,17 @@
           <strong id="statQuestions">0</strong>
           <small>total soal pada riwayat</small>
         </article>
+      </div>
+
+      <div class="panel package-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Ringkasan per paket</h3>
+            <span class="muted">Setiap baris adalah satu paket soal. Bagian Total memuat seluruh catatan pengerjaan, termasuk paket yang sudah tidak dikerjakan lagi.</span>
+          </div>
+          <span class="section-note" id="packageMeta">Memuat…</span>
+        </div>
+        <div id="packageTable" class="table-wrap"></div>
       </div>
 
       <div class="panel chart-panel">
@@ -97,6 +118,7 @@
     </div>
   </footer>
 
+  <script src="js/quiz-configs.fallback.js"></script>
   <script src="js/statistik.js"></script>
 </body>
 </html>

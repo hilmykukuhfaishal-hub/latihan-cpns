@@ -777,8 +777,8 @@ code {
 }
 .question-images img {
   width: 100%;
-  max-width: min(100%, 800px);
-  max-height: 800px;
+  max-width: min(100%, 1000px);
+  max-height: 1000px;
   object-fit: contain;
   background: #f8fafc;
   border: 1px solid var(--border);
@@ -838,8 +838,8 @@ code {
   margin-inline: auto;
   width: auto;
   height: auto;
-  max-width: min(100%, 400px);
-  max-height: 400px;
+  max-width: min(100%, 600px);
+  max-height: 600px;
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1076,6 +1076,25 @@ code {
   cursor: pointer;
 }
 .review-filter button.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.review-status-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.status-chip {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.status-chip:hover { transform: translateY(-1px); border-color: var(--muted); }
+.status-chip.is-correct { background: var(--success-soft); border-color: var(--success-line); color: #065f46; }
+.status-chip.is-wrong { background: var(--danger-soft); border-color: var(--danger-line); color: #b91c1c; }
+.status-chip.is-partial { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+.status-chip.is-unanswered { background: #ffffff; border-color: #cbd5e1; color: #475569; }
 .review-card.is-filtered-out { display: none; }
 
 .review-card {
@@ -1091,7 +1110,9 @@ code {
 .review-card.is-correct { --status: var(--success); }
 .review-card.is-wrong { --status: var(--danger); }
 .review-card.is-partial { --status: #d97706; }
-.review-card.is-unanswered { --status: #64748b; }
+.review-card.is-unanswered { --status: #ffffff; background: #ffffff; }
+.review-card.is-unanswered .review-status { color: #475569; background: #ffffff; border: 1px solid var(--border); }
+.review-card.is-pulse { outline: 3px solid var(--primary); outline-offset: 4px; scroll-margin-top: 90px; }
 
 .review-head-row {
   display: flex;
@@ -1134,6 +1155,22 @@ code {
 .review-answer.is-correct-answer .option-letter { background: #6ee7b7; color: #064e3b; }
 .review-answer.is-muted { color: var(--muted-2); }
 
+.review-option-list { display: grid; gap: 8px; margin-top: 12px; }
+.review-option-list-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.review-option { border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; background: #ffffff; }
+.review-option.is-your { background: #fff7ed; border-color: #fed7aa; }
+.review-option.is-best { background: var(--success-soft); border-color: var(--success-line); }
+.review-option-head { display: flex; align-items: flex-start; gap: 8px; }
+.review-option-head .option-letter { flex: none; width: 24px; height: 24px; border-radius: 7px; font-size: 11.5px; background: #eef2f7; }
+.review-option.is-your .review-option-head .option-letter { background: #fdba74; color: #7c2d12; }
+.review-option.is-best .review-option-head .option-letter { background: #6ee7b7; color: #064e3b; }
+.review-option-text { flex: 1; font-size: 13px; line-height: 1.55; }
+.review-score { flex: none; font-size: 11px; font-weight: 800; color: #065f46; background: var(--success-soft); border: 1px solid var(--success-line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.review-option.is-your .review-score { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.review-option-reason { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.review-full-pembahasan { margin-top: 10px; }
+.review-full-pembahasan summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--primary); }
+.review-full-pembahasan p { margin: 8px 0 0; }
 .review-weights { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
 .review-weight { display: inline-flex; min-width: 30px; justify-content: center; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; background: #f8fafc; }
 .review-weight.is-your { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
@@ -1154,16 +1191,16 @@ code {
   text-transform: uppercase;
   color: var(--muted);
 }
-.review-pembahasan p {
-  margin: 0;
+.review-pembahasan > p {
+  margin: 0 0 10px;
   font-size: 13.5px;
-  line-height: 1.72;
+  line-height: 1.8;
   color: var(--ink-2);
   white-space: normal;
   overflow-wrap: anywhere;
 }
 .review-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
-.review-images img { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.review-images img { width: auto; max-width: min(100%, 800px); max-height: 800px; object-fit: contain; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
 
 /* ============ TOAST / FOOTER ============ */
 .toast {
@@ -1269,7 +1306,7 @@ code {
 /* ============ STATISTIK ============ */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 14px;
   margin: 22px 0 26px;
 }
@@ -1321,6 +1358,31 @@ code {
 .history-table th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .history-table tbody tr:hover { background: #f8fafc; }
 .history-table .muted { font-size: 12px; }
+
+.package-table { table-layout: fixed; }
+.package-table tbody tr.is-empty { color: var(--muted); }
+.package-table tbody tr.is-total {
+  background: #eef2ff;
+  font-weight: 600;
+  border-top: 2px solid #c7d2fe;
+}
+.package-table .pkg-name strong { display: block; font-size: 13.5px; }
+.package-table .pkg-name small { display: block; color: var(--muted); font-size: 11.5px; }
+.package-table .mini-bar {
+  width: 100%;
+  height: 6px;
+  margin-top: 5px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+.package-table .mini-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #0ea5e9);
+  border-radius: inherit;
+}
+.package-table td { font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -515,12 +515,17 @@
         var fixedOrder = !config.acak_setiap_buka && !!config.komposisi && Number(config.jumlah_soal) >= 110;
         if (config.komposisi) {
           var picked = [];
-          Object.keys(config.komposisi).forEach(function (cat) {
+          var cats = ["twk", "tiu", "tkp"].filter(function (c) {
+            return Object.prototype.hasOwnProperty.call(config.komposisi, c);
+          }).concat(Object.keys(config.komposisi).filter(function (c) {
+            return ["twk", "tiu", "tkp"].indexOf(c) < 0;
+          }));
+          cats.forEach(function (cat) {
             var need = Number(config.komposisi[cat]) || 0;
             var pool = (bankForConfig(config)[cat] || []).filter(isValidQuestion);
             picked = picked.concat(fixedOrder ? pool.slice(0, need) : shuffle(pool).slice(0, need));
           });
-          return (fixedOrder ? picked : shuffle(picked)).slice(0, jumlah).map(function (q, i) {
+          return picked.slice(0, jumlah).map(function (q, i) {
             return {
               id: q.id,
               sourceId: q.sourceId !== undefined ? q.sourceId : q.id,
@@ -861,9 +866,77 @@
             : (c.kategori === "tkp" ? "bobot 1–5 per opsi" : c.poin_per_jawaban + " poin/soal")) +
           " · durasi " + formatDuration(data.duration);
 
-    $("#reviewList").innerHTML = data.results.map(reviewCardHTML).join("");
+$("#reviewList").innerHTML = data.results.map(reviewCardHTML).join("");
+    renderStatusList(data.results);
     $$("#reviewFilter button").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-review-filter") === "all"); });
     $$("#reviewList .review-card").forEach(function (card) { card.classList.remove("is-filtered-out"); });
+  }
+
+  function renderStatusList(results) {
+    var host = $("#reviewStatusList");
+    if (!host) return;
+    host.innerHTML = results.map(function (r, i) {
+      var cls = r.isCorrect ? "is-correct" : (r.isPartial ? "is-partial" : (r.chosen === null ? "is-unanswered" : "is-wrong"));
+      var label = "Soal " + (r.q.nomor || (i + 1));
+      if (r.q.kategori === "tkp") label += " · " + r.points + "/5";
+      return '<button type="button" class="status-chip ' + cls + '" data-index="' + i + '">' + label + '</button>';
+    }).join("");
+  }
+
+  function optionReasonMap(q) {
+    var text = q.pembahasan || "";
+    var re = /(?:Pilihan|Opsi)\s+([A-E])/gi;
+    var marks = [];
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      marks.push({ letter: m[1].toUpperCase(), start: m.index, end: re.lastIndex });
+    }
+    var map = {};
+    marks.forEach(function (item, idx) {
+      var start = item.end;
+      var end = idx + 1 < marks.length ? marks[idx + 1].start : text.length;
+      var reason = text.slice(start, end).replace(/^\s*[.:\-–]\s*/, "").replace(/\s+/g, " ").trim();
+      reason = reason.replace(/\s*(?:sehingga\s+)?mendapat\s+skor\s*\d+\s*\.?/gi, "").replace(/[.,]\s*$/, "").trim();
+      map[item.letter] = reason;
+    });
+    return map;
+  }
+
+  function tkpOptionReviewHTML(q, chosen, correct, reasons) {
+    if (q.kategori !== "tkp" || !Array.isArray(q.skor_opsi)) return "";
+    reasons = reasons || (function () {
+      var text = q.pembahasan || "";
+      var re = /(?:Pilihan|Opsi)\s+([A-E])/gi;
+      var marks = [];
+      var m;
+      while ((m = re.exec(text)) !== null) marks.push({ letter: m[1].toUpperCase(), start: m.index, end: re.lastIndex });
+      var map = {};
+      marks.forEach(function (item, idx) {
+        var start = item.end;
+        var end = idx + 1 < marks.length ? marks[idx + 1].start : text.length;
+        var reason = text.slice(start, end).replace(/^\s*[.:\-–]\s*/, "").replace(/\s+/g, " ").trim();
+        reason = reason.replace(/\s*(?:sehingga\s+)?mendapat\s+skor\s*\d+\s*\.?/gi, "").replace(/[.,]\s*$/, "").trim();
+        map[item.letter] = reason;
+      });
+      return map;
+    })();
+    var rows = q.pilihan.map(function (opt, i) {
+      var letter = letterFor(i);
+      var score = q.skor_opsi[i];
+      var cls = "review-option";
+      if (i === chosen) cls += " is-your";
+      if (i === correct) cls += " is-best";
+      var reason = reasons[letter] || "";
+      return '<div class="' + cls + '">' +
+        '<div class="review-option-head">' +
+          '<span class="option-letter">' + letter + '</span>' +
+          '<span class="review-option-text">' + nl2br(opt) + '</span>' +
+          '<span class="review-score">Nilai ' + score + '/5</span>' +
+        '</div>' +
+        (reason ? '<div class="review-option-reason">' + nl2br(reason) + '</div>' : '') +
+      '</div>';
+    }).join("");
+    return '<div class="review-option-list"><div class="review-option-list-title">Analisis tiap pilihan</div>' + rows + '</div>';
   }
 
   function reviewCardHTML(r) {
@@ -872,6 +945,7 @@
     var correct = r.correct;
     var isCorrect = r.isCorrect;
     var chosenImgs = parseImages(q.gambar_pembahasan);
+    var tkpReasons = (q.kategori === "tkp" && Array.isArray(q.skor_opsi)) ? optionReasonMap(q) : null;
 
     var chosenHtml = chosen === null
       ? '<div class="review-answer is-muted"><span class="option-letter">–</span><span><strong>Jawaban Anda:</strong> Belum dijawab</span></div>'
@@ -897,15 +971,13 @@
           '<div class="review-answer is-correct-answer"><span class="option-letter">' + letterFor(correct) + '</span><span><strong>' + (q.kategori === "tkp" ? "Opsi terbaik:" : "Jawaban benar:") + '</strong> ' + nl2br(q.pilihan[correct]) + optionImageMarkup(q, correct) + '</span></div>' +
         '</div>' +
         (q.kategori === "tkp" && Array.isArray(q.skor_opsi)
-          ? '<div class="review-weights"><strong>Bobot opsi:</strong>' +
-            q.skor_opsi.map(function (s, i) {
-              var cls = i === chosen ? " is-your" : (i === correct ? " is-best" : "");
-              return '<span class="review-weight' + cls + '">' + letterFor(i) + ' ' + s + '</span>';
-            }).join("") + '</div>'
+          ? tkpOptionReviewHTML(q, chosen, correct, tkpReasons)
           : '') +
         '<div class="review-pembahasan">' +
           '<h4>Pembahasan</h4>' +
-          '<p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p>' +
+          (q.kategori === "tkp" && Array.isArray(q.skor_opsi) && Object.keys(tkpReasons).some(function (k) { return !!tkpReasons[k]; })
+            ? '<details class="review-full-pembahasan"><summary>Baca pembahasan lengkap</summary><p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p></details>'
+            : '<p>' + nl2br(q.pembahasan || "Belum ada pembahasan untuk soal ini.") + '</p>') +
         '</div>' +
         (chosenImgs.length
           ? '<div class="review-images">' + chosenImgs.map(function (u) {
@@ -1115,6 +1187,20 @@
                 (filter === "unanswered" && card.classList.contains("is-unanswered"));
               card.classList.toggle("is-filtered-out", !show);
             });
+          });
+        }
+
+        var statusList = $("#reviewStatusList");
+        if (statusList) {
+          statusList.addEventListener("click", function (e) {
+            var chip = e.target.closest ? e.target.closest(".status-chip") : null;
+            if (!chip) return;
+            var idx = Number(chip.getAttribute("data-index"));
+            var card = $$("#reviewList .review-card")[idx];
+            if (!card) return;
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("is-pulse");
+            setTimeout(function () { card.classList.remove("is-pulse"); }, 1400);
           });
         }
 
